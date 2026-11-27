@@ -17,7 +17,7 @@ lifecycleViewmodelCompose = "2.11.0"
 sceneview = "4.25.0"
 googleGmsGoogleServices = "4.5.0"
 firebaseFirestore = "26.5.0"
-firebaseBom = "34.17.0"
+firebaseBom = "35.2.0"
 androidx-navigation = "2.9.8"
 credentials = "1.6.0"
 googleid = "1.2.0"
@@ -60,6 +60,7 @@ androidx-room3-paging = {group ="androidx.room3", name = "room3-paging", version
 sqlite-bundled = { group = "androidx.sqlite", name = "sqlite-bundled", version.ref = "sqlite"}
 googleid = { module = "com.google.android.libraries.identity.googleid:googleid", version.ref = "googleid" }
 scene-view-lib = { name = "sceneview", group = "io.github.sceneview", version.ref = "sceneview"}
+firebase-storage = {group = "com.google.firebase", name = "fireabse-storage"}
 firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore", version.ref = "firebaseFirestore" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-auth = { module = "com.google.firebase:firebase-auth" }

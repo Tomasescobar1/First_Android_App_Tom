@@ -1191,7 +1191,6 @@ class GuitarOrder(application: Application) : AndroidViewModel(application)
                         Log.d("orderDelete", "${dateCount}")
 
                         val snapShot = dbMaintenance.document(uid).collection("User preferences").document("Date quantity").get().await()
-
                         var snapShotLong: Int? = snapShot.getLong("OrderNumber")?.toInt()
 
                         if (snapShot.exists())
@@ -1215,6 +1214,7 @@ class GuitarOrder(application: Application) : AndroidViewModel(application)
                         dbMaintenance.document(uid).collection(serviceDate).document(dateToDelete).delete().await()
 
                         _maintenanceLoading.value = false
+
 
                         _orderState.update { currentState -> currentState.copy(maintenanceDelete = true) }
 

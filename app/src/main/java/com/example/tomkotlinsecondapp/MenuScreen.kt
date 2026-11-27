@@ -1,5 +1,6 @@
 package com.example.tomkotlinsecondapp
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
@@ -86,6 +87,7 @@ import kotlin.time.Duration.Companion.milliseconds
         var maintenanceListInd: Boolean = false,
         var maintenanceUpdateInd: Boolean = false,
         var maintenanceDeleteConfirm: Boolean = false,
+        var cameraToggle: Boolean = false,
         var checkListToggle: Boolean = false,
         var nameInputToggle: Boolean = false,
         var maintenanceDescToggle: Boolean = false,
@@ -342,6 +344,12 @@ import kotlin.time.Duration.Companion.milliseconds
     Column(modifier = Modifier.fillMaxSize().background(Color.White), verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally)
     {
+
+        if(localStateManager.cameraToggle)
+        {
+            CameraPreview()
+        }
+
         Box(modifier = Modifier.fillMaxWidth().background(Color.White).padding(top = 100.dp), contentAlignment = Alignment.Center)
         {
             if(offlineState)
@@ -564,6 +572,32 @@ import kotlin.time.Duration.Companion.milliseconds
                             ) {
                                 Text(
                                     text = "View 3D Models",
+                                    color = Color.Black,
+                                    fontFamily = FontFamily.Monospace,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+
+                        Box(
+                            modifier = Modifier.width(200.dp).height(80.dp).zIndex(1f)
+                                .background(colorOffset, RoundedCornerShape(16.dp))
+                                .border(4.dp, Color.Black, RoundedCornerShape(16.dp)),
+                            contentAlignment = Alignment.Center
+                        )
+                        {
+                            TextButton(
+                                onClick = { localStateManager = localStateManager.copy(cameraToggle = true) },
+                                enabled = true,
+                                modifier = Modifier.background(
+                                    Color.White,
+                                    RoundedCornerShape(12.dp)
+                                )
+                                    .width(150.dp)
+                            )
+                            {
+                                Text(
+                                    text = "Test Camera",
                                     color = Color.Black,
                                     fontFamily = FontFamily.Monospace,
                                     fontWeight = FontWeight.Bold
@@ -1367,4 +1401,10 @@ import kotlin.time.Duration.Companion.milliseconds
             )
         }
     }
+
+    BackHandler()
+    {
+        localStateManager = localStateManager.copy(cameraToggle = false)
+    }
+
 }
