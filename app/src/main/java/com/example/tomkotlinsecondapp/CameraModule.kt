@@ -124,8 +124,6 @@ fun CameraComponent(
                 }
             }
         }
-
-        //Box(modifier = Modifier.zIndex(5f).height(100.dp).fillMaxWidth())
     }
 }
 
@@ -144,6 +142,7 @@ private fun capturePhotoToFile(context: Context, imageCapture: ImageCapture, onS
             override fun onImageSaved(outputFileResults: ImageCapture.OutputFileResults){
                 onSaved(photoFile)
                 Log.e("Photo child:", photoFile.name.toString())
+
             }
             override fun onError(exception: ImageCaptureException){
                 Log.e("CameraCapture", "Failed to capture, crap", exception)
