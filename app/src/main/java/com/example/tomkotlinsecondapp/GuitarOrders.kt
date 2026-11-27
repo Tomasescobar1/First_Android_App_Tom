@@ -1,9 +1,13 @@
 package com.example.tomkotlinsecondapp
+import android.annotation.SuppressLint
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.AndroidViewModel
 import android.app.Application
 import androidx.lifecycle.viewModelScope
+import com.google.firebase.Firebase
+import com.google.firebase.storage.storage
+import com.google.firebase.storage.storageMetadata
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.auth.FirebaseAuth
@@ -25,23 +29,18 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.net.Uri
 import android.util.Log
 import androidx.compose.runtime.currentRecomposeScope
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.AggregateSource
 import com.google.rpc.context.AttributeContext
 import kotlinx.coroutines.async
+import java.io.File
+import java.util.UUID
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-
-class AuthRepository(private val auth: FirebaseAuth = FirebaseAuth.getInstance())
-{
-    suspend fun signIn(email: String, pass: String): AuthResult{
-        return auth.signInWithEmailAndPassword(email, pass).await()
-    }
-}
-
 data class Guitar (
     var model: String = " Telecaster",
     var color: String = "White",
@@ -72,24 +71,6 @@ data class OrderUIState (
     var maintenanceDelete: Boolean = false,
     var maintenanceFail: Boolean = false,
     var maintenanceUpdate: Boolean = false
-)
-
-data class MaintenanceUIState (
-    var maintenanceInstance: Int = 0,
-    var maintenanceFull: Boolean = false,
-    var maintenanceDelete: Boolean = false,
-    var maintenanceFail: Boolean = false,
-    var maintenanceUpdate: Boolean = false,
-    var maintenanceLoading: Boolean = false,
-    var maintenanceSlotState: Boolean = false,
-    var maintenanceSlotAmount: Int = 0,
-    var userMaintenanceView: Boolean = false,
-    var maintenanceFetchLoad: Boolean = false,
-    var specificFetchedMaintenance: Boolean = false,
-    var maintenanceSpecs: MutableMap<String, Any>? = mutableMapOf<String, Any>(),
-    var specificDocName: String = "",
-    var fetchedMaintenanceDate: String = "",
-    var specificMaintenanceDoc: String = ""
 )
 
 data class OrderDataState (
@@ -315,6 +296,7 @@ class GuitarOrder(application: Application) : AndroidViewModel(application)
         connectivityManager.registerNetworkCallback(request, networkCallback)
     }
 
+    @SuppressLint("EmptySuperCall")
     override fun onCleared()
     {
         super.onCleared()
@@ -853,6 +835,18 @@ class GuitarOrder(application: Application) : AndroidViewModel(application)
                 }
             }
         }
+    }
+
+    suspend fun uploadMaintenancePic(photoFile: File, folder: String = "captures") : Result<Uri> = runCatching {
+        val storageRef = Firebase.storage.reference
+
+        val fileRef = storageRef.child("$folder/${UUID.randomUUID()}.jpg")
+
+        val metadata = storageMetadata { contentType = "image/jpeg" }
+
+        fileRef.putFile(Uri.fromFile(photoFile), metadata).await()
+
+        fileRef.downloadUrl.await()
     }
 
     fun addDataToFirestore(inputOrderData: MutableMap<String, Any> = mutableMapOf(), inputMaintenanceData: MutableMap<String, Any> = mutableMapOf(), serviceOption: Boolean = false, serviceDate: String = "", update: Boolean = false, dateUpdate: String = "")

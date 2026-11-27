@@ -347,7 +347,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
         if(localStateManager.cameraToggle)
         {
-            CameraPreview()
+            CameraView()
         }
 
         Box(modifier = Modifier.fillMaxWidth().background(Color.White).padding(top = 100.dp), contentAlignment = Alignment.Center)
