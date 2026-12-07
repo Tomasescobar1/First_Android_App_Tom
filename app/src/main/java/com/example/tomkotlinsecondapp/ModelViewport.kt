@@ -86,6 +86,49 @@ import kotlin.time.Duration.Companion.milliseconds
 @Composable
 fun GuitarViewPort(guitarViewModel: GuitarOrder, roomViewModel: RoomViewModel)
 {
+    /*
+
+    var fibonacciList = mutableListOf<Int>(0, 1)
+
+    var fibonacciResults: MutableList<Int> = mutableListOf<Int>()
+
+    var fibSum: Int = 0
+
+    var upperLimit: Int = 0
+
+    fibonacciResults.add(0)
+
+    fibonacciResults.add(1)
+
+    println("Please add in the upper limit for the fibonacci series.")
+
+    upperLimit = readln().toInt()
+
+    if(upperLimit < 0) {
+
+        println("Less than zero, not valid.")
+
+    }
+    else if(upperLimit == 0) {
+
+        println("Equal to zero, then Fibonacci = 0")
+
+    }
+    else {
+
+        for(i in 0..upperLimit)
+        {
+            if(i > 1)
+            {
+                fibSum = fibonacciResults[i] + fibonacciResults[i - 1]
+
+                fibonacciResults.add(fibSum)
+            }
+        }
+
+        println("$fibSum")
+    } */
+
     val cDataState by guitarViewModel.dataState.collectAsStateWithLifecycle()
 
     val fDataState by guitarViewModel.deployedState.collectAsStateWithLifecycle()

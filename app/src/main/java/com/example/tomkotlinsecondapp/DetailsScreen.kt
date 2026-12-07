@@ -8,6 +8,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,24 +27,97 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
+import kotlin.random.Random
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable fun DetailsScreen(onNavigateToMenu: () -> Unit, guitarViewModel: GuitarOrder)
 {
+    /*////////////////////////////////////////////////////////////////////////////////////
+
+    Box(modifier = Modifier.fillMaxWidth().fillMaxHeight().zIndex(2f).background(Color.White), contentAlignment = Alignment.TopCenter)
+    {
+        Column(verticalArrangement = Arrangement.Top)
+        {
+            Box(modifier = Modifier.fillMaxWidth().height(200.dp).background(Color.Blue))
+
+            Column(modifier = Modifier.fillMaxWidth().fillMaxHeight().background(Color.Red), horizontalAlignment = Alignment.Start)
+            {
+                Row(modifier = Modifier.fillMaxWidth().weight(1/3f), horizontalArrangement = Arrangement.Start)
+                {
+                    for(i in 0..2)
+                    {
+                        Box(
+                            modifier = Modifier.background(
+                                Color(Random.nextInt(), Random.nextInt(), Random.nextInt())
+                            )
+                                .fillMaxHeight()
+                                .weight(1/3f)
+                        )
+                    }
+                }
+
+                Row(modifier = Modifier.fillMaxWidth().weight(1/3f), horizontalArrangement = Arrangement.Start)
+                {
+                    for(i in 0..2)
+                    {
+                        Box(
+                            modifier = Modifier.background(
+                                Color(
+                                    Random.nextInt(),
+                                    Random.nextInt(),
+                                    Random.nextInt()
+                                )
+                            )
+                                .fillMaxHeight()
+                                .weight(1/3f)
+                        )
+                    }
+                }
+
+                Row(modifier = Modifier.fillMaxWidth().weight(1/3f), horizontalArrangement = Arrangement.Start)
+                {
+                    for(i in 0..2)
+                    {
+                        Box(
+                            modifier = Modifier.background(
+                                Color(
+                                    Random.nextInt(),
+                                    Random.nextInt(),
+                                    Random.nextInt()
+                                )
+                            )
+                                .fillMaxHeight()
+                                .weight(1/3f)
+                        )
+                    }
+                }
+
+            }
+        }
+    }
+
+    //////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    */
+
     val context = LocalContext.current
 
     var backToggle by remember { mutableStateOf(false) }

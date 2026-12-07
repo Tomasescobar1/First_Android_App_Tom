@@ -84,15 +84,14 @@ fun CameraComponent(
 
     }
 
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter)
+    Box(modifier = Modifier.fillMaxSize().zIndex(4f), contentAlignment = Alignment.BottomCenter)
     {
         surfaceRequest?.let { request ->
             CameraXViewfinder(
-                request,
-                modifier = Modifier.fillMaxSize().zIndex(4f)
+                request
             )
         }
-        Box(modifier = Modifier.zIndex(4.5f).fillMaxWidth().height(200.dp), contentAlignment = Alignment.TopCenter)
+        Box(modifier = Modifier.zIndex(5f).fillMaxWidth().height(200.dp), contentAlignment = Alignment.TopCenter)
         {
             Box(
                 modifier = Modifier.zIndex(5f).width(200.dp).height(80.dp)
