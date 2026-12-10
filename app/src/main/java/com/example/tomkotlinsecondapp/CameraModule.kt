@@ -2,6 +2,7 @@ package com.example.tomkotlinsecondapp
 
 import android.Manifest
 import android.content.Context
+import android.net.Uri
 import android.content.pm.PackageManager
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -16,7 +17,10 @@ import androidx.camera.view.PreviewView
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -43,7 +47,10 @@ import androidx.compose.ui.zIndex
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
+var photoName: String = ""
 @Composable
 fun CameraComponent(
     cameraSelector: CameraSelector = CameraSelector.DEFAULT_BACK_CAMERA, onPhotoSaved: (File) -> Unit
@@ -91,35 +98,64 @@ fun CameraComponent(
                 request
             )
         }
-        Box(modifier = Modifier.zIndex(5f).fillMaxWidth().height(200.dp), contentAlignment = Alignment.TopCenter)
+        Box(modifier = Modifier.zIndex(5f).fillMaxWidth().height(300.dp), contentAlignment = Alignment.TopCenter)
         {
-            Box(
-                modifier = Modifier.zIndex(5f).width(200.dp).height(80.dp)
-                    .background(Color(66, 203, 245), RoundedCornerShape(16.dp))
-                    .border(4.dp, Color.Black, RoundedCornerShape(16.dp)),
-                contentAlignment = Alignment.Center
-            )
+            Column(modifier = Modifier.fillMaxHeight(), verticalArrangement = Arrangement.Top, horizontalAlignment = Alignment.CenterHorizontally)
             {
-                TextButton(
-                    onClick = {
-                        capturePhotoToFile(
-                            context = context,
-                            imageCapture = imageCapture,
-                            onSaved = onPhotoSaved
+                Box(
+                    modifier = Modifier.zIndex(5f).width(200.dp).height(80.dp)
+                        .background(Color(66, 203, 245), RoundedCornerShape(16.dp))
+                        .border(4.dp, Color.Black, RoundedCornerShape(16.dp)),
+                    contentAlignment = Alignment.Center
+                )
+                {
+                    TextButton(
+                        onClick = {
+                            capturePhotoToFile(
+                                context = context,
+                                imageCapture = imageCapture,
+                                onSaved = onPhotoSaved
+                            )
+                        },
+                        modifier = Modifier.background(
+                            Color.White,
+                            RoundedCornerShape(12.dp)
                         )
-                    },
-                    modifier = Modifier.background(
-                        Color.White,
-                        RoundedCornerShape(12.dp)
-                    )
-                        .width(150.dp)
-                ) {
-                    Text(
-                        text = "Take photo",
-                        color = Color.Black,
-                        fontFamily = FontFamily.Monospace,
-                        fontWeight = FontWeight.Bold
-                    )
+                            .width(150.dp)
+                    ) {
+                        Text(
+                            text = "Take photo",
+                            color = Color.Black,
+                            fontFamily = FontFamily.Monospace,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+
+                Box(modifier = Modifier.height(60.dp))
+
+                Box(
+                    modifier = Modifier.zIndex(5f).width(200.dp).height(80.dp)
+                        .background(Color(66, 203, 245), RoundedCornerShape(16.dp))
+                        .border(4.dp, Color.Black, RoundedCornerShape(16.dp)),
+                    contentAlignment = Alignment.Center
+                )
+                {
+                    TextButton(
+                        onClick = {},
+                        modifier = Modifier.background(
+                            Color.White,
+                            RoundedCornerShape(12.dp)
+                        )
+                            .width(150.dp)
+                    ) {
+                        Text(
+                            text = "Find photo",
+                            color = Color.Black,
+                            fontFamily = FontFamily.Monospace,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
             }
         }
@@ -129,6 +165,8 @@ fun CameraComponent(
 private fun capturePhotoToFile(context: Context, imageCapture: ImageCapture, onSaved: (File) -> Unit)
 {
     val photoFile = File(context.cacheDir, "IMG_${System.currentTimeMillis()}.jpg")
+
+    photoName = photoFile.name.toString()
 
     val outPutOptions = ImageCapture.OutputFileOptions.Builder(photoFile).build()
 
@@ -147,6 +185,20 @@ private fun capturePhotoToFile(context: Context, imageCapture: ImageCapture, onS
                 Log.e("CameraCapture", "Failed to capture, crap", exception)
             }
         })
+}
+
+suspend fun findPhotoByName(context: Context, fileName: String): Uri? = withContext(Dispatchers.IO)
+{
+    val file = File(context.cacheDir, fileName)
+
+    if(file.exists() && file.length() > 0L)
+    {
+        Uri.fromFile(file)
+    }
+    else
+    {
+        null
+    }
 }
 
 @Composable fun CameraView()

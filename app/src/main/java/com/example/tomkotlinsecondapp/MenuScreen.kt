@@ -587,7 +587,12 @@ import kotlin.time.Duration.Companion.milliseconds
                         )
                         {
                             TextButton(
-                                onClick = { localStateManager = localStateManager.copy(cameraToggle = true) },
+                                onClick = {
+                                    //localStateManager = localStateManager.copy(cameraToggle = true)
+
+                                    guitarViewModel.readCollectionNamesFromFirestore()
+
+                                          },
                                 enabled = true,
                                 modifier = Modifier.background(
                                     Color.White,

@@ -812,6 +812,33 @@ class GuitarOrder(application: Application) : AndroidViewModel(application)
         }
     }
 
+    fun readCollectionNamesFromFirestore()
+    {
+        var listOfUsers: List<String>?
+
+        viewModelScope.launch {
+
+            if (currentUser != null && uid != null)
+            {
+                try
+                {
+                    val userDocuments = dbMaintenance.get().await()
+
+                    listOfUsers = userDocuments.map{ it.id }
+
+                    for(i in 0..listOfUsers.size)
+                    {
+                        println(listOfUsers[i])
+                    }
+                }
+                catch (e: Exception)
+                {
+                    Log.d("readCollectionNamesFromFS", "Failed to retrieve the names, crap!", e)
+                }
+            }
+        }
+    }
+
     fun retrieveUserFromFirestore()
     {
         var retrievedUsername: MutableMap<String, Any>?
@@ -838,6 +865,7 @@ class GuitarOrder(application: Application) : AndroidViewModel(application)
     }
 
     suspend fun uploadMaintenancePic(photoFile: File, folder: String = "captures") : Result<Uri> = runCatching {
+
         val storageRef = Firebase.storage.reference
 
         val fileRef = storageRef.child("$folder/${UUID.randomUUID()}.jpg")
