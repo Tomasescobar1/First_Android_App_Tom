@@ -34,6 +34,7 @@ import android.util.Log
 import androidx.compose.runtime.currentRecomposeScope
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.AggregateSource
+import com.google.firebase.firestore.SetOptions
 import com.google.rpc.context.AttributeContext
 import kotlinx.coroutines.async
 import java.io.File
@@ -796,7 +797,7 @@ class GuitarOrder(application: Application) : AndroidViewModel(application)
 
                     dbMaintenance.document(uid).collection("User preferences").document("Dates placed").set(hashMapOf<String, Any>()).await()
 
-                    dbMaintenance.document(uid).collection("User preferences").document("Username").set(userMap).await()
+                    dbMaintenance.document(uid).set(userMap).await()
 
                     _maintenanceLoading.value = false
 
@@ -814,7 +815,9 @@ class GuitarOrder(application: Application) : AndroidViewModel(application)
 
     fun readCollectionNamesFromFirestore()
     {
-        var listOfUsers: List<String>?
+        var listOfDocuments: List<String>?
+
+        var listOfUsernames: MutableList<String> = mutableListOf<String>()
 
         viewModelScope.launch {
 
@@ -824,11 +827,15 @@ class GuitarOrder(application: Application) : AndroidViewModel(application)
                 {
                     val userDocuments = dbMaintenance.get().await()
 
-                    listOfUsers = userDocuments.map{ it.id }
+                    listOfDocuments = userDocuments.map{ it.id }
 
-                    for(i in 0..listOfUsers.size)
+                    userDocuments.forEach{ listOfUsernames.add(it.data.get(key = "Username").toString()) }
+
+                    Log.d("readCollectionNamesFromFS", "Returned ${userDocuments.size()} documents")
+
+                    for(i in 0 until listOfDocuments.size)
                     {
-                        println(listOfUsers[i])
+                        println(listOfDocuments[i] + " " + listOfUsernames[i])
                     }
                 }
                 catch (e: Exception)
@@ -848,7 +855,7 @@ class GuitarOrder(application: Application) : AndroidViewModel(application)
             {
                 try
                 {
-                    val userSnapshot = dbMaintenance.document(uid).collection("User preferences").document("Username").get().await()
+                    val userSnapshot = dbMaintenance.document(uid).get().await()
 
                     retrievedUsername = userSnapshot.data
 
